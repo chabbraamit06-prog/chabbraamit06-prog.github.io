@@ -210,7 +210,7 @@ input.inp,select.inp{width:100%;padding:13px 15px;border:1.5px solid var(--borde
           <p id="specLine">Your market specialist is here — ask anything, get advice with live prices.</p>
         </div>
       </div>
-      <button class="talkbar" onclick="showView('agent')">✦ <span class="talkTxt">Talk to Kautilya Specialist · ₹5/minute</span></button>
+      <button class="talkbar" onclick="showView('agent')">✦ <span class="talkTxt">Talk to Kautilya Specialist · ₹10/minute</span></button>
       <button class="whybar" onclick="openModal('whyModal')"><span class="whyTxt">What can Kautilya Specialist do?</span></button>
     </section>
     <!-- 8 BTC hero -->
@@ -264,7 +264,7 @@ input.inp,select.inp{width:100%;padding:13px 15px;border:1.5px solid var(--borde
       <h2>Market Kautilya Plan</h2>
       <div class="price" id="planPrice">First month ₹199 · then ₹499/month</div>
       <div id="planList"></div>
-      <div class="walletline" id="planWallet">Kautilya Specialist: ₹5/minute from wallet — pay only while you talk.</div>
+      <div class="walletline" id="planWallet">Kautilya Specialist: ₹10/minute from wallet — pay only while you talk.</div>
       <p class="note" style="color:#bdb1e0;margin-top:12px" id="planDemo">Demo preview — no real payment is taken in this app yet.</p>
     </section>
     <!-- 18 Install steps + disclaimer -->
@@ -342,7 +342,7 @@ input.inp,select.inp{width:100%;padding:13px 15px;border:1.5px solid var(--borde
         </div>
       </div>
       <div class="walletline" style="background:rgba(0,0,0,.35);border-radius:14px;padding:12px 15px;margin-top:16px;font-weight:700">
-        <span style="background:var(--gold2);color:#241a02;border-radius:999px;padding:3px 12px">₹5/minute</span>
+        <span style="background:var(--gold2);color:#241a02;border-radius:999px;padding:3px 12px">₹10/minute</span>
         <span id="walletTxt" style="margin-left:10px">Wallet ₹100</span>
         <span id="liveTimer" style="margin-left:10px;color:#4ade80"></span>
       </div>
@@ -422,7 +422,7 @@ const QA=[
 ["Tip bechne walon se aap alag kaise ho?","How are you different from tip sellers?","Tip wala galat hone par chhup jaata hai. Mera record khula hai — jo bola, sahi hua ya galat, sab saamne. Main sambhavna percent me deta hoon, jhoothi guarantee nahi. Bharosa record se banta hai, baaton se nahi.","A tip seller hides when wrong. My record is open — what I said, right or wrong, everything in front of you. I give possibility in percent, not false guarantees. Trust is built by record, not words."],
 ["Duniya me kuch bada ho gaya to mere paise ka kya hoga?","If something big happens in the world, what happens to my money?","America ke faisle, bade logon ke bayan, jung ya bank ki khabar — market turant hilta hai. Main duniya ki halchal par nazar rakhta hoon aur uska asar aapke portfolio par aasan bhaasha me samjhata hoon, taaki aap andhere me na raho.","America's decisions, statements of powerful people, war or bank news — the market moves instantly. I watch world events and explain their effect on your portfolio in easy language, so you are never in the dark."],
 ["Mere paas samay nahi hai, roz market kaun dekhega?","I have no time, who will watch the market daily?","Main dekhoonga. Roz subah aapke portfolio ki report — aaj kya karna hai, kya nahi. Badi halchal par turant alert. Aapko sirf decision par haan bolna hai, mehnat meri hai.","I will watch. Every morning a report on your portfolio — what to do today, what not to. Instant alert on big moves. You only say yes to the decision; the hard work is mine."],
-["₹499 mahina aur ₹5 minute kyun doon?","Why should I pay ₹499 a month and ₹5 a minute?","Ek galat coin aapke hazaaron kha jaata hai, ek sahi samay ka alert lakhon bacha deta hai. ₹499 matlab roz ke lagbhag ₹16 — ek chai se kam. Aur baat sirf tab, jab aap poochho, ₹5 minute. Pehla mahina ₹199 me khud parakh lo.","One wrong coin eats your thousands; one right-time alert saves lakhs. ₹499 means about ₹16 a day — less than a cup of tea. And talk only when you ask, ₹5 a minute. Test me yourself in the first month for ₹199."]];
+["₹499 mahina aur ₹10 minute kyun doon?","Why should I pay ₹499 a month and ₹10 a minute?","Ek galat coin aapke hazaaron kha jaata hai, ek sahi samay ka alert lakhon bacha deta hai. ₹499 matlab roz ke lagbhag ₹16 — ek chai se kam. Aur baat sirf tab, jab aap poochho, ₹10 minute. Pehla mahina ₹199 me khud parakh lo.","One wrong coin eats your thousands; one right-time alert saves lakhs. ₹499 means about ₹16 a day — less than a cup of tea. And talk only when you ask, ₹10 a minute. Test me yourself in the first month for ₹199."]];
 // Hindi Devanagari versions (Hindi means Hindi — full Devanagari)
 const QA_HI=[
 ["मैं आपको ₹50,000 लगाने को तैयार हूँ। मेरा portfolio हमेशा profit में रखो — कर सकते हो?","मैं झूठ नहीं बोलूँगा — हर दिन profit की गारंटी दुनिया में कोई नहीं दे सकता, जो दे रहा है वह आपको फँसा रहा है। मैं आपके लिए यह कर सकता हूँ: market के हालात और situation देखकर decision मैं लूँगा, आप मुझ पर छोड़ दो। कौन-सा coin, कितना पैसा, कब निकलना है — हर कदम वजह के साथ। नुकसान रोकना और सही समय पर निकलना ही असली काम है, वही आपके लाखों बचाएगा और बढ़ाएगा।"],
@@ -434,12 +434,12 @@ const QA_HI=[
 ["Tip बेचने वालों से आप अलग कैसे हो?","Tip वाला ग़लत होने पर छुप जाता है। मेरा record खुला है — जो बोला, सही हुआ या ग़लत, सब सामने। मैं संभावना percent में देता हूँ, झूठी गारंटी नहीं। भरोसा record से बनता है, बातों से नहीं।"],
 ["दुनिया में कुछ बड़ा हो गया तो मेरे पैसे का क्या होगा?","America के फ़ैसले, बड़े लोगों के बयान, जंग या bank की ख़बर — market तुरंत हिलता है। मैं दुनिया की हलचल पर नज़र रखता हूँ और उसका असर आपके portfolio पर आसान भाषा में समझाता हूँ, ताकि आप अँधेरे में न रहो।"],
 ["मेरे पास समय नहीं है, रोज़ market कौन देखेगा?","मैं देखूँगा। रोज़ सुबह आपके portfolio की report — आज क्या करना है, क्या नहीं। बड़ी हलचल पर तुरंत alert। आपको सिर्फ़ decision पर हाँ बोलना है, मेहनत मेरी है।"],
-["₹499 महीना और ₹5 minute क्यों दूँ?","एक ग़लत coin आपके हज़ारों खा जाता है, एक सही समय का alert लाखों बचा देता है। ₹499 मतलब रोज़ के लगभग ₹16 — एक चाय से कम। और बात सिर्फ़ तब, जब आप पूछो, ₹5 minute। पहला महीना ₹199 में खुद परख लो।"]];
+["₹499 महीना और ₹10 minute क्यों दूँ?","एक ग़लत coin आपके हज़ारों खा जाता है, एक सही समय का alert लाखों बचा देता है। ₹499 मतलब रोज़ के लगभग ₹16 — एक चाय से कम। और बात सिर्फ़ तब, जब आप पूछो, ₹10 minute। पहला महीना ₹199 में खुद परख लो।"]];
 
 async function loadFX(){try{const r=await fetch("https://api.frankfurter.app/latest?from=USD&to=INR,EUR,GBP,AED,SAR,JPY,AUD,CAD,SGD,CHF,CNY");const j=await r.json();if(j.rates)Object.assign(FX,j.rates)}catch(e){}}
 async function loadCoins(){
   try{const r=await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=1h,24h,7d,30d,sparkline=false");const j=await r.json();
-    if(Array.isArray(j)&&j.length)coins=j.map(c=>({name:c.name,sym:c.symbol.toUpperCase(),price:c.current_price,chg:c.price_change_percentage_24h_in_currency,chg1h:c.price_change_percentage_1h_in_currency,chg7d:c.price_change_percentage_7d_in_currency,chg30d:c.price_change_percentage_30d_in_currency,mcap:c.market_cap,img:c.image,high24:c.high_24h,low24:c.low_24h,ath:c.ath,rank:c.market_cap_rank}));
+    if(Array.isArray(j)&&j.length)coins=j.map(c=>({id:c.id,name:c.name,sym:c.symbol.toUpperCase(),price:c.current_price,chg:c.price_change_percentage_24h_in_currency,chg1h:c.price_change_percentage_1h_in_currency,chg7d:c.price_change_percentage_7d_in_currency,chg30d:c.price_change_percentage_30d_in_currency,mcap:c.market_cap,img:c.image,high24:c.high_24h,low24:c.low_24h,ath:c.ath,rank:c.market_cap_rank}));
   }catch(e){}
   if(!coins.length){try{const r=await fetch("https://api.binance.com/api/v3/ticker/24hr");const j=await r.json();
     coins=j.filter(x=>x.symbol.endsWith("USDT")).sort((a,b)=>b.quoteVolume-a.quoteVolume).slice(0,100).map((x,i)=>({name:x.symbol.replace("USDT",""),sym:x.symbol.replace("USDT",""),price:+x.lastPrice,chg:+x.priceChangePercent,mcap:0,rank:i+1,high24:+x.highPrice,low24:+x.lowPrice}));
@@ -452,6 +452,79 @@ function tickBTC(){fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTC
     el.className="price "+(p>old?"flash-up":p<old?"flash-dn":"");
     document.getElementById("btcLive").textContent=t("LIVE — ticking every 2 seconds","LIVE — हर 2 second में tick");}
 }).catch(()=>{})}
+
+// ===== Live movement for every coin =====
+// Binance !miniTicker@arr pushes every USDT pair about every second.
+// Coins Binance does not list (stablecoins, XMR, LEO...) are polled from CoinGecko.
+// If the stream drops, REST polling of all Binance prices takes over — nothing stays stuck.
+const SYM_ALIAS={MIOTA:"IOTA",BTTC:"BTTC",POL:"POL",RENDER:"RENDER",FET:"FET",TAO:"TAO"};
+const liveSeen={};let liveWS=null,liveWSOk=false;
+function applyLivePrice(sym,price,chg){
+  const c=coins.find(x=>x.sym===sym);if(!c||!(price>0))return;
+  const old=c.price;c.price=price;if(chg!=null&&isFinite(chg))c.chg=chg;
+  liveSeen[sym]=Date.now();
+  const dir=old==null||price===old?"":(price>old?"flash-up":"flash-dn");
+  document.querySelectorAll('[data-pkey="c'+sym+'"]').forEach(el=>{
+    el.textContent=fmt(price,el.dataset.dec?+el.dataset.dec:undefined);
+    if(dir){el.classList.remove("flash-up","flash-dn");void el.offsetWidth;el.classList.add(dir)}});
+  if(c.chg!=null)document.querySelectorAll('[data-ckey="c'+sym+'"]').forEach(el=>{el.innerHTML=pct(c.chg)});
+  if(sym==="BTC"){const el=document.getElementById("btcPrice");
+    if(el){el.textContent=fmt(price,2);
+      if(dir){el.className="price "+dir}}
+    const lv=document.getElementById("btcLive");
+    if(lv)lv.textContent=t("LIVE — every coin ticking every second","LIVE — हर coin हर second tick");}
+}
+function startLiveStream(){
+  try{
+    liveWS=new WebSocket("wss://stream.binance.com:9443/ws/!miniTicker@arr");
+    liveWS.onopen=()=>{liveWSOk=true};
+    liveWS.onmessage=ev=>{
+      let arr;try{arr=JSON.parse(ev.data)}catch(e){return}
+      if(!Array.isArray(arr))return;
+      const bySym={};coins.forEach(c=>bySym[SYM_ALIAS[c.sym]||c.sym]=c.sym);
+      for(const m of arr){
+        if(!m.s||!m.s.endsWith("USDT"))continue;
+        const sym=bySym[m.s.slice(0,-4)];if(!sym)continue;
+        const price=+m.c,open=+m.o;
+        applyLivePrice(sym,price,open>0?((price-open)/open*100):null);
+      }
+    };
+    liveWS.onclose=()=>{liveWSOk=false;setTimeout(startLiveStream,3000)};
+    liveWS.onerror=()=>{try{liveWS.close()}catch(e){}};
+  }catch(e){liveWSOk=false}
+}
+async function pollBinanceAll(){
+  if(liveWSOk)return; // stream is doing the work
+  try{const j=await fetch("https://api.binance.com/api/v3/ticker/price").then(r=>r.json());
+    const map={};j.forEach(x=>{if(x.symbol.endsWith("USDT"))map[x.symbol.slice(0,-4)]=+x.price});
+    coins.forEach(c=>{const p=map[SYM_ALIAS[c.sym]||c.sym];if(p)applyLivePrice(c.sym,p,null)});
+  }catch(e){}
+}
+
+async function pollGateMissing(){
+  // coins Binance does not list (OKB, CRO, MNT, KAS, PI...) — Gate.io all tickers, CORS-open
+  const now=Date.now();
+  const missing=coins.filter(c=>!liveSeen[c.sym]||now-liveSeen[c.sym]>4000);
+  if(!missing.length)return;
+  try{
+    const j=await fetch("https://api.gateio.ws/api/v4/spot/tickers").then(r=>r.json());
+    const map={};j.forEach(x=>{if(x.currency_pair.endsWith("_USDT"))map[x.currency_pair.slice(0,-5)]=x});
+    missing.forEach(c=>{const d=map[SYM_ALIAS[c.sym]||c.sym];
+      if(d&&+d.last>0)applyLivePrice(c.sym,+d.last,d.change_percentage!=null?+d.change_percentage:null)});
+  }catch(e){}
+}
+async function pollMissingCoins(){
+  // coins not seen on the stream in the last 8s (not listed on Binance) via CoinGecko
+  const now=Date.now();
+  const missing=coins.filter(c=>c.id&&(!liveSeen[c.sym]||now-liveSeen[c.sym]>8000));
+  if(!missing.length)return;
+  try{
+    const ids=missing.map(c=>c.id).join(",");
+    const j=await fetch("https://api.coingecko.com/api/v3/simple/price?ids="+encodeURIComponent(ids)+"&vs_currencies=usd&include_24hr_change=true").then(r=>r.json());
+    missing.forEach(c=>{const d=j[c.id];if(d&&d.usd)applyLivePrice(c.sym,d.usd,d.usd_24h_change)});
+  }catch(e){}
+}
+
 let stocksError=false,stocksTried=false;
 function fetchTimeout(url,opts,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||10000);
   return fetch(url,Object.assign({},opts||{},{signal:c.signal})).finally(()=>clearTimeout(id))}
@@ -526,7 +599,7 @@ function coinRow(c,i){
     ${c.img?`<img src="${c.img}" alt="">`:`<div class="symball">${c.sym.slice(0,4)}</div>`}
     <div class="grow"><div class="nm2">${i!=null?(i+1)+". ":""}${esc(c.name)} <span style="color:var(--mut)">${c.sym}</span></div>
     <div class="sm">${c.mcap?t("Market cap","Market cap")+" "+fmt(c.mcap/1e9,2)+"B":""}</div></div>
-    <div class="rt"><div class="pr">${fmt(c.price)}</div><div>${pct(c.chg)}</div></div></div>`;
+    <div class="rt"><div class="pr" data-pkey="c${c.sym}">${fmt(c.price)}</div><div data-ckey="c${c.sym}">${pct(c.chg)}</div></div></div>`;
 }
 function stockRow(x){
   const usd=priceUSD(x),key="s"+x.sym,old=prevPrice[key];
@@ -536,17 +609,17 @@ function stockRow(x){
   return`<div class="row ${cls}">
     <div class="symball">${x.sym.replace("_","&").slice(0,4)}</div>
     <div class="grow"><div class="nm2">${esc(x.name)}</div><div class="sm">${x.sym.replace("_","&")}${range?" · "+range:""}</div></div>
-    <div class="rt"><div class="pr">${fmt(usd,2)}</div><div>${pct(x.chg)}</div></div>
+    <div class="rt"><div class="pr" data-pkey="s${x.sym}" data-dec="2">${fmt(usd,2)}</div><div data-ckey="s${x.sym}">${pct(x.chg)}</div></div>
     <button class="askbtn" onclick="askAbout('${esc(x.name)}','${x.sym}')">${t("✦ Ask","✦ पूछो")}</button></div>`;
 }
 function renderTape(){
   const items=[];
   const g=stocks.gold[0],s=stocks.gold[1];
-  if(g&&g.price)items.push(`<span><span class="nm">GOLD</span> ${fmt(g.price,2)} ${pct(g.chg)}</span>`);
-  if(s&&s.price)items.push(`<span><span class="nm">SILVER</span> ${fmt(s.price,2)} ${pct(s.chg)}</span>`);
-  stocks.indian.slice(0,5).forEach(x=>{if(x.price)items.push(`<span><span class="nm">${x.sym}</span> ${fmt(priceUSD(x),2)} ${pct(x.chg)}</span>`)});
-  stocks.foreign.slice(0,5).forEach(x=>{if(x.price)items.push(`<span><span class="nm">${x.sym}</span> ${fmt(x.price,2)} ${pct(x.chg)}</span>`)});
-  coins.slice(0,12).forEach(c=>items.push(`<span><span class="nm">${c.sym}</span> ${fmt(c.price)} ${pct(c.chg)}</span>`));
+  if(g&&g.price)items.push(`<span><span class="nm">GOLD</span> <span data-pkey="sGOLD" data-dec="2">${fmt(g.price,2)}</span> <span data-ckey="sGOLD">${pct(g.chg)}</span></span>`);
+  if(s&&s.price)items.push(`<span><span class="nm">SILVER</span> <span data-pkey="sSILVER" data-dec="2">${fmt(s.price,2)}</span> <span data-ckey="sSILVER">${pct(s.chg)}</span></span>`);
+  stocks.indian.slice(0,5).forEach(x=>{if(x.price)items.push(`<span><span class="nm">${x.sym}</span> <span data-pkey="s${x.sym}" data-dec="2">${fmt(priceUSD(x),2)}</span> <span data-ckey="s${x.sym}">${pct(x.chg)}</span></span>`)});
+  stocks.foreign.slice(0,5).forEach(x=>{if(x.price)items.push(`<span><span class="nm">${x.sym}</span> <span data-pkey="s${x.sym}" data-dec="2">${fmt(x.price,2)}</span> <span data-ckey="s${x.sym}">${pct(x.chg)}</span></span>`)});
+  coins.slice(0,12).forEach(c=>items.push(`<span><span class="nm">${c.sym}</span> <span data-pkey="c${c.sym}">${fmt(c.price)}</span> <span data-ckey="c${c.sym}">${pct(c.chg)}</span></span>`));
   if(items.length)document.getElementById("tape").innerHTML=items.join("")+items.join("");
 }
 function btc(){return coins.find(c=>c.sym==="BTC")}
@@ -613,7 +686,7 @@ function renderSignals(){
     const sig=score>=58?["▲ "+t("Accumulate","जमा करो"),"var(--up)"]:score<=44?["▼ "+t("Trim","कम करो"),"var(--dn)"]:["◆ Hold","var(--gold)"];
     return`<div class="row" onclick="askAbout('${esc(c.name)}','${c.sym}')">
       ${c.img?`<img src="${c.img}" alt="">`:`<div class="symball">${c.sym.slice(0,4)}</div>`}
-      <div class="grow"><div class="nm2">${esc(c.name)} ${fmt(c.price)}</div>
+      <div class="grow"><div class="nm2">${esc(c.name)} <span data-pkey="c${c.sym}">${fmt(c.price)}</span></div>
       <div class="sm">${t("Tomorrow outlook","कल की संभावना")} ${score}%, 24h ${c.chg>=0?"+":""}${(c.chg||0).toFixed(1)}%, 7d ${c.chg7d>=0?"+":""}${(c.chg7d||0).toFixed(1)}%</div></div>
       <b style="color:${sig[1]}">${sig[0]} ${score}%</b></div>`}).join("")
     :`<p class="sub">${t("Loading…","आ रहा है…")}</p>`;
@@ -627,7 +700,7 @@ function renderMoon(){
     const athDown=c&&c.ath?((1-c.price/c.ath)*100):null;
     return`<div class="moon">
       <h3>${i+1}. ${name} <span style="color:var(--mut)">${sym}${c&&c.rank?" · #"+c.rank:""}</span></h3>
-      ${c?`<p><b>${fmt(c.price)}</b> · 30 ${t("days","दिन")} ${pct(c.chg30d)}</p>`:""}
+      ${c?`<p><b data-pkey="c${c.sym}">${fmt(c.price)}</b> · 30 ${t("days","दिन")} ${pct(c.chg30d)}</p>`:""}
       <div class="pct">${p}%</div>
       <b>${t("return possibility in "+months+" months",months+" महीने में return की संभावना")}</b>
       <div class="bar"><i style="width:${p}%"></i></div>
@@ -774,7 +847,7 @@ function toggleSession(){
     const mm=String(Math.floor(sessionSec/60)).padStart(2,"0"),ss=String(sessionSec%60).padStart(2,"0");
     document.getElementById("liveTimer").textContent="● Live "+mm+":"+ss;
     btn.textContent=t("Stop · ","रोको · ")+mm+":"+ss;
-    if(sessionSec%60===0&&wallet>=5){wallet-=5;localStorage.setItem("mk-wallet",wallet);walletShow()}
+    if(sessionSec%60===0&&wallet>=10){wallet-=10;localStorage.setItem("mk-wallet",wallet);walletShow()}
   },1000);
 }
 function addMsg(text,me){const log=document.getElementById("chatLog");
@@ -869,7 +942,7 @@ function applyLang(){
   document.getElementById("installTitle").textContent=t("📱 Put this app on your mobile screen","📱 इस app को अपने mobile पर लगाओ");
   document.getElementById("installSub").textContent=t("Golden icon on your home screen — tap to see the easy steps","सुनहरा icon home screen पर — आसान कदम देखने के लिए दबाओ");
   document.getElementById("specLine").textContent=t("Your market specialist is here — ask anything, get advice with live prices.","आपका market specialist यहाँ है — कुछ भी पूछो, live दाम के साथ सलाह पाओ।");
-  document.querySelectorAll(".talkTxt").forEach(el=>el.textContent=t("Talk to Kautilya Specialist · ₹5/minute","Kautilya Specialist से बात करो · ₹5/minute"));
+  document.querySelectorAll(".talkTxt").forEach(el=>el.textContent=t("Talk to Kautilya Specialist · ₹10/minute","Kautilya Specialist से बात करो · ₹10/minute"));
   document.querySelectorAll(".whyTxt").forEach(el=>el.textContent=t("What can Kautilya Specialist do?","Kautilya Specialist क्या कर सकता है?"));
   document.getElementById("mrTitle").textContent=t("Today's Morning Report","आज की सुबह की Report");
   document.getElementById("fgTitle").textContent=t("Fear & Greed Meter","डर और लालच का Meter");
@@ -890,7 +963,7 @@ function applyLang(){
     t("10 special coins with percent possibility, refreshed with research","10 ख़ास coin percent संभावना के साथ, research से ताज़ा"),
     t("Open track record — right or wrong, everything in front of you","खुला track record — सही या ग़लत, सब आपके सामने")
   ].map(x=>`<div class="dline">${x}</div>`).join("");
-  document.getElementById("planWallet").textContent=t("Kautilya Specialist: ₹5/minute from wallet — pay only while you talk.","Kautilya Specialist: wallet से ₹5/minute — सिर्फ़ बात करते समय ही पैसा कटे।");
+  document.getElementById("planWallet").textContent=t("Kautilya Specialist: ₹10/minute from wallet — pay only while you talk.","Kautilya Specialist: wallet से ₹10/minute — सिर्फ़ बात करते समय ही पैसा कटे।");
   document.getElementById("planDemo").textContent=t("Demo preview — no real payment is taken in this app yet.","Demo preview — इस app में अभी असली payment नहीं लिया जाता।");
   document.getElementById("hsTitle").textContent=t("Put Market Kautilya on your mobile home screen","Market Kautilya अपने mobile की home screen पर लगाओ");
   document.getElementById("hsSub").textContent=t("Like a PWA app — golden icon, full-screen, one tap to open.","PWA app जैसा — सुनहरा icon, full-screen, एक tap में खुले।");
@@ -911,7 +984,7 @@ function applyLang(){
   document.getElementById("pfAddBtn").textContent=t("Add to Portfolio","Portfolio में जोड़ो");
   document.getElementById("pfNote").textContent=t("Buy price in dollars. Saved only on your phone.","Buy price dollar में। सिर्फ़ आपके phone पर save होता है।");
   document.getElementById("agentLine").textContent=t("Your market specialist — research-backed answers in easy language.","आपका market specialist — आसान भाषा में research वाली सलाह।");
-  document.getElementById("agentDemo").textContent=t("Demo talk: ₹5/minute cuts from demo wallet, no real money. Answers use live prices.","Demo बात: demo wallet से ₹5/minute कटता है, असली पैसा नहीं। जवाब live दाम पर आधारित हैं।");
+  document.getElementById("agentDemo").textContent=t("Demo talk: ₹10/minute cuts from demo wallet, no real money. Answers use live prices.","Demo बात: demo wallet से ₹10/minute कटता है, असली पैसा नहीं। जवाब live दाम पर आधारित हैं।");
   document.getElementById("askBtn").textContent=t("Ask","पूछो");
   document.getElementById("rechargeBtn").textContent=t("Recharge ₹100 (demo)","Recharge ₹100 (demo)");
   if(!sessionTimer)document.getElementById("startBtn").textContent=t("Start Talking","बात शुरू करो");
@@ -935,7 +1008,7 @@ function renderQA(){
     return`<div class="qa"><div class="q">${i+1}. ${q}</div>
       <div class="who"><img src="specialist.jpg" alt="">KAUTILYA SPECIALIST</div>
       <div class="a">${a}</div></div>`}).join("")+
-    `<button class="talkbar" onclick="closeModal('whyModal');showView('agent')">✦ ${t("Talk to Kautilya Specialist · ₹5/minute","Kautilya Specialist से बात करो · ₹5/minute")}</button>
+    `<button class="talkbar" onclick="closeModal('whyModal');showView('agent')">✦ ${t("Talk to Kautilya Specialist · ₹10/minute","Kautilya Specialist से बात करो · ₹10/minute")}</button>
      <p class="note" style="margin-top:12px">${t("Plan: first month ₹199, then ₹499/month. Possibility, not a guarantee.","Plan: पहला महीना ₹199, फिर ₹499/महीना। संभावना है, गारंटी नहीं।")}</p>`;
 }
 document.getElementById("langEn").onclick=()=>{LANG="en";localStorage.setItem("mk-lang",LANG);applyLang()};
@@ -965,9 +1038,12 @@ function renderAll(){renderTape();renderHome();renderDept();renderMarket();rende
 applyLang();walletShow();
 loadFX().then(renderAll);
 loadCoins();loadStocks();loadNews();loadExtras();
-setInterval(tickBTC,2000);
-setInterval(loadCoins,30000);
-setInterval(loadStocks,15000);
+startLiveStream();
+setInterval(pollBinanceAll,3000);
+setInterval(pollGateMissing,3000);
+setInterval(pollMissingCoins,15000);
+setInterval(loadCoins,60000);
+setInterval(loadStocks,10000);
 addMsg(t("Namaste, I am Kautilya Specialist. Ask me about any coin, stock or gold — I will answer with live price and reason.","नमस्ते, मैं Kautilya Specialist हूँ। किसी भी coin, stock या सोने के बारे में पूछो — live दाम और वजह के साथ जवाब दूँगा।"),false);
 </script>
 </body>
