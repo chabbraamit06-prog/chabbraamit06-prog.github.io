@@ -452,17 +452,41 @@ function tickBTC(){fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTC
     el.className="price "+(p>old?"flash-up":p<old?"flash-dn":"");
     document.getElementById("btcLive").textContent=t("LIVE — ticking every 2 seconds","LIVE — हर 2 second में tick");}
 }).catch(()=>{})}
+let stocksError=false,stocksTried=false;
+function fetchTimeout(url,opts,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||10000);
+  return fetch(url,Object.assign({},opts||{},{signal:c.signal})).finally(()=>clearTimeout(id))}
+// TradingView scanner blocks application/json from browsers (CORS preflight allows only Referer,Accept),
+// so send the same JSON body as text/plain — a simple request with no preflight.
+async function tvScan(endpoint,tickers){
+  const r=await fetchTimeout("https://scanner.tradingview.com/"+endpoint+"/scan",
+    {method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},
+     body:JSON.stringify({symbols:{tickers,query:{types:[]}},columns:["name","close","change","high","low","description"]})},10000);
+  if(!r.ok)throw new Error("tv "+r.status);
+  const j=await r.json();const map={};
+  (j.data||[]).forEach(x=>map[x.s]=x.d);
+  return map;
+}
 async function loadStocks(){
-  // TradingView scanner: live NSE + US prices, browser-friendly
+  stocksTried=true;
   const tickers=[...INDIAN.map(x=>x[0].includes(":")?x[0]:"NSE:"+x[0]),...FOREIGN.map(x=>x[0])];
-  try{
-    const r=await fetch("https://scanner.tradingview.com/global/scan",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({symbols:{tickers,query:{types:[]}},columns:["name","close","change","high","low","description"]})});
-    const j=await r.json();const map={};
-    (j.data||[]).forEach(x=>map[x.s]=x.d);
+  let map=null;
+  try{map=await tvScan("global",tickers)}catch(e){}
+  if(!map||Object.keys(map).length<tickers.length/2){
+    try{
+      const [mi,mf]=await Promise.all([
+        tvScan("india",tickers.slice(0,INDIAN.length)).catch(()=>({})),
+        tvScan("america",tickers.slice(INDIAN.length)).catch(()=>({}))]);
+      const merged=Object.assign({},map||{},mi,mf);
+      if(Object.keys(merged).length)map=merged;
+    }catch(e){}
+  }
+  if(map&&Object.keys(map).length){
     stocks.indian=INDIAN.map(([sym,name])=>{const d=map[sym.includes(":")?sym:"NSE:"+sym];return{name,sym:sym.split(":").pop(),price:d?d[1]:null,chg:d?d[2]:null,high:d?d[3]:null,low:d?d[4]:null,cur:"INR"}});
     stocks.foreign=FOREIGN.map(([sym,name])=>{const d=map[sym];return{name,sym:sym.split(":")[1],price:d?d[1]:null,chg:d?d[2]:null,high:d?d[3]:null,low:d?d[4]:null,cur:"USD"}});
-  }catch(e){}
+  }
+  const got2=stocks.indian.filter(x=>x.price!=null).length+stocks.foreign.filter(x=>x.price!=null).length;
+  stocksError=got2===0;
+  if(stocksError)setTimeout(()=>{if(stocksError)loadStocks()},20000);
   // Gold / Silver live
   try{
     const [g,s]=await Promise.all([fetch("https://api.gold-api.com/price/XAU").then(r=>r.json()),fetch("https://api.gold-api.com/price/XAG").then(r=>r.json())]);
@@ -670,7 +694,8 @@ function renderDept(){
   const q=(document.getElementById("deptSearch").value||"").toLowerCase();
   const list=q?rows.filter(r=>r.name.toLowerCase().includes(q)||r.sym.toLowerCase().includes(q)):rows;
   document.getElementById("deptList").innerHTML=anyPrice?list.map(stockRow).join("")
-    :`<p class="sub">${t("Loading live prices… wait a few seconds.","Live दाम आ रहे हैं… कुछ second रुको।")}</p>`;
+    :(stocksError?`<p class="sub">${t("Live prices could not load right now. Check your internet and try again.","Live दाम अभी नहीं आ पाए। Internet जाँचकर दोबारा कोशिश करो।")}</p><button class="navybtn" onclick="stocksError=false;renderDept();loadStocks()">${t("Try again","फिर कोशिश करो")}</button>`
+    :`<p class="sub">${t("Loading live prices… wait a few seconds.","Live दाम आ रहे हैं… कुछ second रुको।")}</p>`);
 }
 document.getElementById("deptSearch").addEventListener("input",renderDept);
 function renderMarket(){
